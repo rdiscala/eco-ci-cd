@@ -13,7 +13,7 @@ podman run --name cnf-container-tests \
     -e ROLE_WORKER_CNF={{ role_worker_cnf }} \
     -e IS_OPENSHIFT=true \
     -e XT_U32TEST_HAS_NON_CNF_WORKERS=false \
-    -e SCTPTEST_HAS_NON_CNF_WORKERS="{{ sctp_host_non_cnf_workers | default('false') }}" \
+    -e SCTPTEST_HAS_NON_CNF_WORKERS="{{ sctp_host_non_cnf_workers | default(false) | string | lower }}" \
     {% if cnf_test_perf_test_profile is defined and cnf_test_perf_test_profile | length > 0 %}
     -e PERF_TEST_PROFILE="{{ cnf_test_perf_test_profile }}" \
     {% endif %}

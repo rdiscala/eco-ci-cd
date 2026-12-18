@@ -1,0 +1,15 @@
+---
+# Only included by the opt-in SNO execution path of the shared preparer.
+- name: Install the SNO DPDK compatibility adapter in this build's work directory
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../scripts/cnf/adapt_sno_dpdk.py"
+    dest: "{{ cnf_test_dir }}/adapt_sno_dpdk.py"
+    mode: '0700'
+
+- name: Separate the SNO master MCP from workercnf scheduling and restrict DPDK NICs
+  ansible.builtin.command:
+    argv:
+      - python3
+      - "{{ cnf_test_dir }}/adapt_sno_dpdk.py"
+      - "{{ cnf_test_dir }}/{{ cnftests_git_dest }}/cnf-tests/testsuites/e2esuite/dpdk/dpdk.go"
+  changed_when: true
